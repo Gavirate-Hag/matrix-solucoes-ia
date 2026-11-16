@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix · Soluções de IA para o seu negócio</title>
+<meta name="description" content="Matrix: 20 soluções de IA prontas para implantar em vendas, atendimento, marketing, operações, gestão, RH, financeiro e jurídico.">
+<style>
+  :root{
+    --bg:#0e1116; --bg2:#151a22; --card:#1a212b; --line:#2a3340;
+    --text:#eef1f5; --muted:#9aa6b6; --accent:#ff7a3d;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#07090c;color:var(--text);font-family:var(--font);overflow:hidden}
+  #stage{position:absolute;width:1280px;height:720px;left:0;top:0;transform-origin:0 0;background:var(--bg);overflow:hidden}
+  .slide{position:absolute;inset:0;padding:52px 64px 56px;display:none;flex-direction:column;
+    background:
+      radial-gradient(900px 500px at 105% -10%, color-mix(in srgb, var(--ac,var(--accent)) 16%, transparent), transparent 70%),
+      var(--bg);}
+  .slide.active{display:flex;animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;min-height:30px}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac,var(--accent));font-weight:700}
+  .tag i{width:10px;height:10px;border-radius:50%;background:var(--ac,var(--accent));display:inline-block}
+  .prazo{font-size:15px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+  .prazo b{color:var(--text);font-weight:600}
+
+  h1{font-size:68px;line-height:1.04;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.015em;margin-bottom:22px}
+  .lead{font-size:24px;line-height:1.45;color:#c6cfdb;max-width:880px}
+  .acc{color:var(--accent)}
+
+  .cover{justify-content:center}
+  .cover .kicker{font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:26px}
+  .cover h1{max-width:960px;margin-bottom:28px}
+  .cover .stats{display:flex;gap:44px;margin-top:46px}
+  .stat b{display:block;font-size:46px;font-weight:800;color:var(--text)}
+  .stat span{font-size:16px;color:var(--muted)}
+  .contact{margin-top:40px;display:inline-flex;align-items:center;gap:16px;align-self:flex-start;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:18px 28px;font-size:26px;color:var(--text);text-decoration:none;font-weight:700}
+  .contact span{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+  .steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .box .n{font-size:15px;font-weight:800;color:var(--accent);letter-spacing:.12em;margin-bottom:12px}
+  .box h3{font-size:24px;margin-bottom:10px;line-height:1.2}
+  .box p{font-size:18px;line-height:1.45;color:#c6cfdb}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .box .ico{font-size:28px;margin-bottom:10px;display:block}
+
+  .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1}
+  .area{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column}
+  .area h3{font-size:19px;color:var(--ac);margin-bottom:10px;letter-spacing:.02em}
+  .area a{display:block;color:var(--text);text-decoration:none;font-size:16px;line-height:1.3;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+  .area a:first-of-type{border-top:0}
+  .area a:hover{color:var(--ac)}
+
+  .sol h2{font-size:42px;margin-bottom:20px}
+  .cols{display:grid;grid-template-columns:1.02fr 1fr;gap:44px;flex:1;min-height:0}
+  .blk{margin-bottom:20px}
+  .lbl{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--ac);margin-bottom:8px}
+  .dor{font-size:21px;line-height:1.45;color:#d6dde7;border-left:3px solid var(--ac);padding-left:18px;font-style:italic}
+  .ent{font-size:21px;line-height:1.45;color:var(--text)}
+  ol.flow{list-style:none;position:relative;margin-top:2px}
+  ol.flow li{position:relative;padding:0 0 0 52px;margin-bottom:14px;font-size:19px;line-height:1.35;color:#d6dde7;min-height:36px;display:flex;align-items:center}
+  ol.flow li::before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;
+    background:color-mix(in srgb,var(--ac) 18%,var(--bg));border:1.5px solid var(--ac);color:var(--ac);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+  ol.flow li:not(:last-child)::after{content:"";position:absolute;left:17.5px;top:38px;bottom:-14px;width:1.5px;background:var(--line)}
+  .bottom{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;gap:28px;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:15px;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:#d6dde7}
+  .safe{font-size:16px;line-height:1.4;color:#c6cfdb}
+
+  table{width:100%;border-collapse:collapse;font-size:19px}
+  th{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 12px;font-weight:700}
+  td{padding:9px 0;border-top:1px solid var(--line);vertical-align:middle}
+  td:first-child{font-weight:700;width:36%}
+  td:nth-child(2){color:var(--accent);font-weight:600;width:34%}
+  td:nth-child(3){color:#c6cfdb;font-size:18px}
+
+  #bar{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:10;transition:width .25s}
+  #count{position:absolute;right:64px;bottom:22px;font-size:14px;color:var(--muted);z-index:5;font-variant-numeric:tabular-nums}
+  #brandline{position:absolute;left:64px;bottom:22px;font-size:14px;color:#5f6b7b;z-index:5}
+  .nav{position:fixed;bottom:12px;z-index:20;background:rgba(255,255,255,.06);border:0;color:#9aa6b6;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;opacity:0;transition:opacity .2s}
+  body:hover .nav{opacity:.7}
+  .nav:hover{opacity:1!important;background:rgba(255,255,255,.14)}
+  #prev{left:12px}#next{right:12px}
+  #hint{position:fixed;top:10px;right:14px;font-size:12px;color:#5f6b7b;z-index:20;opacity:0;transition:opacity .2s}
+  body:hover #hint{opacity:1}
+
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{overflow:visible;height:auto;background:#fff}
+    #stage{position:static;transform:none!important;height:auto;overflow:visible}
+    .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page;animation:none;overflow:hidden}
+    .slide:last-of-type{page-break-after:auto;break-after:auto}
+    .nav,#bar,#hint,#count,#brandline{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="hint">← → navegar · F tela cheia</div>
+<button class="nav" id="prev" aria-label="Anterior">‹</button>
+<button class="nav" id="next" aria-label="Próximo">›</button>
+<div id="stage"></div>
+
+<script>
+/* ===== Conteúdo ===== */
+const AREAS = {
+  "Vendas":      "#ff7a3d",
+  "Atendimento": "#3dc9b0",
+  "Marketing":   "#e66fd0",
+  "Operações":   "#6fa8ff",
+  "Gestão":      "#f2c14e",
+  "RH":          "#9b8cff",
+  "Financeiro":  "#5fd38d",
+  "Jurídico":    "#ff6b81"
+};
+
+const SOL = [
+ {a:"Vendas", n:"SDR de WhatsApp", prazo:"2 a 3 semanas",
+  dor:"Leads chegam pelo WhatsApp e esperam horas por resposta. À noite e no fim de semana ninguém responde, e o lead fecha com o concorrente.",
+  ent:"Assistente que responde em segundos, 24h por dia, faz as perguntas de qualificação, registra o lead no CRM e agenda a conversa ou visita com a equipe.",
+  steps:["O lead envia mensagem","O assistente responde e faz as perguntas de qualificação","Se o lead é qualificado, oferece horários reais da sua agenda","Confirma, cria o compromisso e avisa a equipe","Passa para uma pessoa quando o cliente pede ou há dúvida"],
+  met:["Tempo de primeira resposta","% de leads qualificados","Agendamentos/mês","Conversão lead→cliente"],
+  quem:["Clínicas","Imobiliárias","Cursos","Serviços"],
+  safe:"Usa a API oficial do WhatsApp e transfere para um humano a qualquer momento."},
+ {a:"Vendas", n:"Follow-up Automático de Leads", prazo:"1 a 2 semanas",
+  dor:"A maioria dos leads não fecha na primeira conversa e ninguém faz o acompanhamento. Orçamentos enviados morrem sem retorno.",
+  ent:"Régua de follow-up personalizada por etapa (orçamento enviado, sem resposta, visitou e não fechou), com mensagens escritas pela IA a partir do histórico de cada lead.",
+  steps:["O lead muda de etapa ou fica parado por alguns dias","A IA lê o histórico e escreve uma mensagem personalizada","O envio segue os modelos aprovados pelo WhatsApp","A resposta do lead volta para o vendedor","A régua para quando o lead responde ou pede para parar"],
+  met:["% de leads retomados","Conversão de orçamentos","Receita recuperada"],
+  quem:["Serviços","Imobiliárias","Educação","Varejo"],
+  safe:"Respeita o pedido de parada e evita excesso de mensagens."},
+ {a:"Vendas", n:"Prospecção Outbound com Enriquecimento", prazo:"2 semanas",
+  dor:"O time comercial gasta horas montando listas e escrevendo mensagens genéricas que ninguém responde.",
+  ent:"Pipeline que monta listas de empresas por segmento e região, pesquisa cada uma (site, redes) e escreve uma abordagem personalizada, pronta para o vendedor revisar e enviar.",
+  steps:["Definimos o perfil de cliente ideal (segmento, porte, região)","Coletamos empresas em fontes públicas","Lemos o site e identificamos sinais concretos","A IA escreve uma abordagem com o gancho observado","O vendedor revisa e envia, e as respostas vão para o CRM"],
+  met:["Empresas pesquisadas/semana","Taxa de resposta","Reuniões marcadas"],
+  quem:["B2B","Agências","Software","Indústria"],
+  safe:"Revisão humana antes de cada envio. Só fontes públicas, respeitando termos de uso e LGPD."},
+ {a:"Vendas", n:"Assistente de Orçamentos e Propostas", prazo:"2 a 3 semanas",
+  dor:"Montar orçamento leva horas, cada vendedor faz de um jeito e o cliente recebe a proposta dias depois.",
+  ent:"A partir das informações da reunião (texto ou áudio), a IA monta o orçamento com a tabela de preços e o modelo da empresa. O vendedor revisa e envia em minutos.",
+  steps:["O vendedor envia as notas ou o áudio da reunião","A IA transcreve e identifica os itens pedidos","O preço é calculado pela tabela da empresa","A IA redige escopo e condições no modelo da casa","Revisão humana e envio"],
+  met:["Tempo para enviar a proposta","Propostas por semana","Padronização (menos erros de preço)"],
+  quem:["Serviços","Engenharia","Eventos","Indústria"],
+  safe:"Preços calculados pela sua tabela, nunca pela IA. Você revisa antes de enviar."},
+ {a:"Vendas", n:"Reativação de Base Inativa", prazo:"1 semana",
+  dor:"A empresa tem centenas de clientes antigos que não compram há meses e nunca são contatados.",
+  ent:"Campanha segmentada para clientes com consentimento, com mensagem personalizada pelo histórico e conversa conduzida pela IA até o agendamento ou a compra.",
+  steps:["Segmentamos a base (tempo sem comprar, serviço feito)","Verificamos consentimento e base legal","Enviamos uma mensagem personalizada, em lotes pequenos","A IA conduz as respostas até o agendamento ou a venda","Quem pede para sair é removido da lista"],
+  met:["Taxa de resposta","Clientes reativados","Receita da campanha"],
+  quem:["Clínicas","Estética","Pet","Varejo","Academias"],
+  safe:"Só contatos com consentimento. Nada de lista comprada."},
+
+ {a:"Atendimento", n:"Atendente com Base de Conhecimento", prazo:"2 a 3 semanas",
+  dor:"A equipe responde as mesmas 30 perguntas o dia inteiro, e o cliente espera.",
+  ent:"Assistente que responde com base nos documentos aprovados da empresa (FAQ, políticas, catálogo), cita a fonte e passa para uma pessoa quando não sabe.",
+  steps:["A pergunta chega pelo WhatsApp ou pelo site","O assistente busca o trecho certo na sua base","Responde usando somente o que está na base","Sem resposta na base: diz que vai verificar e chama a equipe","Perguntas sem resposta viram itens para atualizar a base"],
+  met:["% resolvido sem humano","Tempo de resposta","Satisfação do cliente (CSAT)"],
+  quem:["E-commerce","Educação","Serviços","Saúde"],
+  safe:"Responde só com o que você aprovou. Quando não sabe, não inventa."},
+ {a:"Atendimento", n:"Triagem e Roteamento de Atendimentos", prazo:"1 a 2 semanas",
+  dor:"Mensagens e e-mails chegam misturados. A pessoa errada pega e o urgente fica esperando.",
+  ent:"Classifica cada mensagem por assunto, urgência e sentimento, extrai os dados importantes (pedido, unidade) e encaminha para a fila certa com um resumo.",
+  steps:["A mensagem chega por e-mail ou WhatsApp","A IA classifica assunto, urgência e sentimento","Regras claras definem a fila de destino","Um resumo acompanha o encaminhamento","Casos urgentes geram alerta imediato"],
+  met:["Tempo até o setor certo","% de classificação correta","Chamados urgentes no prazo"],
+  quem:["Condomínios","Software","Logística","Serviços"],
+  safe:"Decisão de fila por regras claras e dados pessoais mínimos nos resumos."},
+ {a:"Atendimento", n:"Agendamento e Confirmação de Consultas", prazo:"2 a 3 semanas",
+  dor:"Recepção sobrecarregada, telefone ocupado, agenda com buracos e no-show alto.",
+  ent:"Assistente que agenda, remarca e cancela pelo WhatsApp usando a agenda real, envia confirmações e lembretes e oferece o horário vago para a lista de espera.",
+  steps:["O paciente pede um horário","O assistente consulta os horários livres da agenda","Confirma data, hora, profissional e procedimento antes de reservar","Envia lembrete e pede confirmação no dia anterior","Um cancelamento libera o horário para a lista de espera"],
+  met:["Taxa de no-show","Consultas agendadas pelo assistente","Ocupação da agenda"],
+  quem:["Odontologia","Estética","Fisioterapia","Psicologia","Veterinária"],
+  safe:"Não dá orientação clínica e coleta o mínimo de dados de saúde."},
+ {a:"Atendimento", n:"Pós-venda, NPS e Avaliações", prazo:"1 semana",
+  dor:"A empresa não sabe se o cliente ficou satisfeito, perde a chance de pedir avaliação no Google e só descobre o problema quando já virou reclamação.",
+  ent:"Mensagem pós-atendimento com NPS. Nota alta recebe convite para avaliar no Google; nota baixa abre um alerta para o gestor, com resumo do motivo.",
+  steps:["Após o serviço, o cliente recebe a pergunta de NPS","Notas 9–10 recebem o link para avaliar no Google","Notas 7–8 são convidadas a contar o que faltou","Notas até 6: a IA pergunta o motivo com empatia e alerta o gestor","Painel mensal com a evolução"],
+  met:["Respostas de NPS","Avaliações novas no Google","Tempo de resposta a detratores"],
+  quem:["Clínicas","Restaurantes","Serviços","Automotivo"],
+  safe:"Nunca oferecemos vantagem em troca de avaliação positiva, conforme as regras das plataformas."},
+
+ {a:"Marketing", n:"Fábrica de Conteúdo com a Voz da Marca", prazo:"1 semana",
+  dor:"A empresa sabe que precisa postar, mas não tem tempo nem ideias. O conteúdo sai irregular e genérico.",
+  ent:"Guia de voz da marca, calendário mensal e rascunhos de posts, legendas e roteiros de vídeos curtos, revisados por você antes de publicar.",
+  steps:["Entrevista de 40 minutos com o dono","Análise de posts antigos e criação do guia de voz","Calendário mensal por pilares de conteúdo","A IA gera os rascunhos","Você aprova e agendamos a publicação"],
+  met:["Posts publicados/mês","Engajamento","Tempo gasto pela equipe"],
+  quem:["Clínicas","Advocacia","Imobiliárias","Varejo"],
+  safe:"Nada vai ao ar sem sua aprovação, respeitando as regras de publicidade do seu conselho profissional."},
+ {a:"Marketing", n:"Respostas a Comentários e Direct", prazo:"1 a 2 semanas",
+  dor:"Comentários com “preço?” e mensagens no Direct ficam sem resposta, e o interessado some.",
+  ent:"Assistente que responde Direct e comentários com as informações da empresa e leva o interessado para o WhatsApp ou para o link de compra.",
+  steps:["Chega um comentário ou mensagem no Direct","A IA entende a intenção","Responde no tom da marca e envia o link ou o WhatsApp","O contato é registrado como lead","Comentários negativos são marcados para uma pessoa"],
+  met:["Tempo de resposta","Conversas levadas ao WhatsApp","Vendas atribuídas"],
+  quem:["Estética","Moda","Cursos","Restaurantes"],
+  safe:"Usa só integrações oficiais da Meta. Críticas nunca são respondidas automaticamente."},
+ {a:"Marketing", n:"Radar de Concorrentes", prazo:"1 semana",
+  dor:"O dono não acompanha o que os concorrentes anunciam, cobram e prometem.",
+  ent:"Relatório quinzenal com o que mudou nos sites, ofertas e anúncios públicos dos concorrentes, com sugestões de resposta.",
+  steps:["Definimos os concorrentes e as fontes públicas","Coletamos as páginas periodicamente","Comparamos com a versão anterior","A IA destaca só mudanças relevantes","Você recebe o resumo com até 2 ações sugeridas"],
+  met:["Relatórios entregues","Ações tomadas a partir do radar"],
+  quem:["Varejo","Educação","Serviços"],
+  safe:"Apenas informações públicas, respeitando termos de uso."},
+
+ {a:"Operações", n:"Extração de Dados de Documentos", prazo:"2 a 4 semanas",
+  dor:"Alguém digita notas fiscais, pedidos, contratos ou formulários manualmente para dentro do sistema.",
+  ent:"Documentos (PDF, foto, e-mail) entram e saem como dados estruturados e validados, prontos para o sistema. Casos de baixa confiança vão para revisão humana.",
+  steps:["O documento chega por e-mail ou pasta","A IA lê o documento (OCR e visão)","Extrai os campos combinados","Validações automáticas (CNPJ, somas, datas)","Baixa confiança vai para revisão; o restante segue para o sistema"],
+  met:["Horas economizadas","% de documentos sem correção","Tempo de processamento"],
+  quem:["Contabilidade","Logística","Indústria","Seguros"],
+  safe:"Campo ilegível fica vazio: a IA não deduz nem inventa."},
+
+ {a:"Gestão", n:"Relatórios Gerenciais Automáticos", prazo:"1 a 2 semanas",
+  dor:"O dono só sabe os números do negócio quando alguém monta uma planilha, geralmente atrasada.",
+  ent:"Resumo semanal no WhatsApp ou e-mail com os principais números, variações e alertas, escrito em linguagem simples.",
+  steps:["Escolhemos de 6 a 10 indicadores com o dono","Coletamos os dados toda semana das suas fontes","Os indicadores são calculados em código","A IA escreve o resumo, com 1 alerta e 1 sugestão","Envio automático para quem decide"],
+  met:["Relatórios entregues no prazo","Decisões tomadas a partir do resumo"],
+  quem:["Varejo","Serviços","Franquias","Restaurantes"],
+  safe:"Os números são calculados em código. A IA só escreve a narrativa."},
+ {a:"Gestão", n:"Assistente Interno de Conhecimento", prazo:"3 a 4 semanas",
+  dor:"Funcionários perguntam a mesma coisa para os mesmos colegas. Procedimentos estão espalhados em PDFs e na cabeça de poucas pessoas.",
+  ent:"Assistente para a equipe que responde sobre processos, políticas e manuais, com citação da fonte e acesso restrito por perfil.",
+  steps:["O colaborador faz a pergunta no canal interno","O sistema verifica as permissões dele","Busca nos documentos da empresa","Responde citando a fonte","Perguntas sem resposta viram pauta de documentação"],
+  met:["Perguntas respondidas","Tempo de onboarding","Satisfação da equipe"],
+  quem:["Franquias","Indústria","Clínicas","Escritórios"],
+  safe:"Documentos confidenciais ficam protegidos por controle de acesso por perfil."},
+
+ {a:"RH", n:"Triagem de Currículos", prazo:"1 a 2 semanas",
+  dor:"Uma vaga recebe centenas de currículos e o RH leva dias para fazer a primeira triagem.",
+  ent:"Leitura dos currículos contra critérios objetivos definidos pela empresa, com justificativa por candidato e ranking para revisão do recrutador.",
+  steps:["Definimos critérios objetivos da vaga e seus pesos","O currículo chega por e-mail ou formulário","A IA avalia cada critério e mostra o trecho que serve de evidência","Gera um ranking com justificativas","A decisão é sempre do recrutador"],
+  met:["Tempo de triagem","Candidatos avançados","Satisfação do gestor"],
+  quem:["Varejo","Call center","Indústria","Agências de RH"],
+  safe:"Critérios objetivos, sem considerar características pessoais. Decisão final sempre humana."},
+ {a:"RH", n:"Onboarding de Colaboradores", prazo:"2 semanas",
+  dor:"Cada novo funcionário consome dias do gestor para aprender o básico.",
+  ent:"Trilha de integração por WhatsApp com conteúdos diários, perguntas de verificação e um assistente para dúvidas, com relatório para o gestor.",
+  steps:["A contratação dispara a trilha","O novato recebe um conteúdo curto por dia","Responde a um quiz rápido","Tira dúvidas com o assistente","O gestor recebe o relatório de conclusão"],
+  met:["Tempo até a produtividade","Conclusão da trilha","Dúvidas resolvidas"],
+  quem:["Franquias","Varejo","Restaurantes","Clínicas"],
+  safe:"Conteúdo construído com o material da sua empresa e aprovado por você."},
+
+ {a:"Financeiro", n:"Régua de Cobrança Inteligente", prazo:"2 semanas",
+  dor:"A inadimplência é alta porque ninguém lembra o cliente antes do vencimento, e a cobrança depois é constrangedora.",
+  ent:"Lembretes antes do vencimento, cobrança educada depois, segunda via e negociação dentro das regras definidas pela empresa, com passagem para o financeiro quando necessário.",
+  steps:["Três dias antes: lembrete amigável","No vencimento: link de pagamento","Após o atraso: cobrança gentil","A IA tira dúvidas e oferece só as condições aprovadas","Casos fora da regra vão para o financeiro"],
+  met:["Inadimplência","Dias médios de atraso","Valor recuperado"],
+  quem:["Escolas","Academias","Condomínios","Serviços recorrentes"],
+  safe:"Tom respeitoso, sem constrangimento ou ameaça, conforme o Código de Defesa do Consumidor."},
+ {a:"Financeiro", n:"Categorização e Conciliação de Despesas", prazo:"2 a 3 semanas",
+  dor:"Extratos e comprovantes são categorizados à mão no fim do mês, com erros e atraso.",
+  ent:"Lançamentos do extrato categorizados automaticamente pelo seu plano de contas, comprovantes associados e pendências destacadas para revisão.",
+  steps:["Importamos o extrato (OFX ou CSV)","Regras fixas categorizam os lançamentos recorrentes","A IA categoriza o restante e justifica","Os comprovantes são associados","Dúvidas vão para uma fila de revisão"],
+  met:["Horas economizadas","% categorizado sem correção","Fechamento no prazo"],
+  quem:["Contabilidade","PMEs em geral","Construtoras"],
+  safe:"Acesso mínimo e seguro aos dados bancários, com revisão humana no fechamento."},
+
+ {a:"Jurídico", n:"Pré-análise de Contratos", prazo:"3 a 4 semanas",
+  dor:"Advogados e gestores gastam horas lendo contratos padrão para achar cláusulas de risco.",
+  ent:"Leitura inicial que destaca cláusulas de risco segundo um checklist do escritório, compara com o modelo padrão e gera um resumo, sempre revisado por um advogado.",
+  steps:["O contrato é enviado","A IA extrai as cláusulas","Compara com o checklist e com o modelo padrão","Gera o relatório citando a cláusula e o número","O advogado revisa e decide"],
+  met:["Tempo de revisão","Cláusulas sinalizadas","Satisfação dos advogados"],
+  quem:["Advocacia","Imobiliárias","Departamentos jurídicos"],
+  safe:"É uma pré-análise, nunca o parecer final. Sigilo e retenção definidos em política."}
+];
+
+/* ===== Montagem ===== */
+const slides = [];
+const TOTAL_SOL = SOL.length;
+const areaNames = Object.keys(AREAS);
+
+// 1 capa
+slides.push(`
+<section class="slide cover">
+  <div class="kicker">Matrix · Soluções de IA para empresas</div>
+  <h1>Atendimento, vendas e operação que <span class="acc">funcionam sem parar</span></h1>
+  <p class="lead">${TOTAL_SOL} soluções prontas para implantar, com piloto de 14 dias, métricas acompanhadas todo mês e uma pessoa sempre no controle.</p>
+  <div class="stats">
+    <div class="stat"><b>${TOTAL_SOL}</b><span>soluções</span></div>
+    <div class="stat"><b>${areaNames.length}</b><span>áreas da empresa</span></div>
+    <div class="stat"><b>14 dias</b><span>de piloto</span></div>
+    <div class="stat"><b>1 a 4</b><span>semanas para entrar no ar</span></div>
+  </div>
+</section>`);
+
+// 2 problema
+slides.push(`
+<section class="slide" style="--ac:#ff7a3d">
+  <div class="top"><span class="tag"><i></i>O ponto de partida</span></div>
+  <h2>Onde as empresas perdem dinheiro sem perceber</h2>
+  <div class="grid3" style="margin-top:6px">
+    <div class="box"><span class="ico">⏱️</span><h3>Demora para responder</h3><p>Quem responde primeiro leva o cliente. Fora do horário comercial, ninguém responde.</p></div>
+    <div class="box"><span class="ico">🔁</span><h3>Trabalho repetitivo</h3><p>A equipe responde as mesmas perguntas e digita os mesmos dados todos os dias.</p></div>
+    <div class="box"><span class="ico">📉</span><h3>Falta de acompanhamento</h3><p>Orçamentos sem retorno, clientes que somem, cobranças esquecidas e números que chegam atrasados.</p></div>
+  </div>
+  <p class="lead" style="margin-top:34px">Nossas soluções atacam esses pontos com IA nos processos que já existem, <b style="color:var(--text)">com a sua equipe no comando</b>.</p>
+</section>`);
+
+// 3 como trabalhamos
+slides.push(`
+<section class="slide" style="--ac:#ff7a3d">
+  <div class="top"><span class="tag"><i></i>Como trabalhamos</span></div>
+  <h2>Do diagnóstico ao resultado, em etapas curtas</h2>
+  <div class="steps4">
+    <div class="box"><div class="n">01</div><h3>Diagnóstico</h3><p>Conversa de 30 minutos para entender sua operação e colocar a dor em números.</p></div>
+    <div class="box"><div class="n">02</div><h3>Proposta</h3><p>Em até 3 dias: escopo claro, o que fica fora, cronograma e retorno estimado.</p></div>
+    <div class="box"><div class="n">03</div><h3>Piloto de 14 dias</h3><p>Testamos com sua equipe e com parte do tráfego. O critério de sucesso é combinado antes.</p></div>
+    <div class="box"><div class="n">04</div><h3>Go-live e acompanhamento</h3><p>Relatório mensal comparando com a situação inicial e uma nova oportunidade a cada mês.</p></div>
+  </div>
+  <p class="lead" style="margin-top:34px">Do seu lado são cerca de 2 horas no início. O restante fica com a gente.</p>
+</section>`);
+
+// 4 mapa
+const mapHtml = areaNames.map(a=>{
+  const items = SOL.map((s,i)=>({s,i})).filter(x=>x.s.a===a);
+  return `<div class="area" style="--ac:${AREAS[a]}"><h3>${a}</h3>${items.map(x=>`<a data-go="${4+x.i}">${x.s.n}</a>`).join("")}</div>`;
+}).join("");
+slides.push(`
+<section class="slide" style="--ac:#ff7a3d">
+  <div class="top"><span class="tag"><i></i>Visão geral</span></div>
+  <h2>${TOTAL_SOL} soluções em ${areaNames.length} áreas</h2>
+  <div class="areas">${mapHtml}</div>
+</section>`);
+
+// 5.. soluções
+SOL.forEach((s,i)=>{
+  const idx = i+1;
+  slides.push(`
+<section class="slide sol" style="--ac:${AREAS[s.a]}">
+  <div class="top"><span class="tag"><i></i>${s.a} · ${String(idx).padStart(2,"0")}/${TOTAL_SOL}</span><span class="prazo">Prazo para entrar no ar: <b>${s.prazo}</b></span></div>
+  <h2>${s.n}</h2>
+  <div class="cols">
+    <div>
+      <div class="blk"><div class="lbl">A dor</div><p class="dor">${s.dor}</p></div>
+      <div class="blk"><div class="lbl">O que entregamos</div><p class="ent">${s.ent}</p></div>
+    </div>
+    <div>
+      <div class="lbl">Como funciona</div>
+      <ol class="flow">${s.steps.map((t,k)=>`<li data-n="${k+1}">${t}</li>`).join("")}</ol>
+    </div>
+  </div>
+  <div class="bottom">
+    <div><div class="lbl">O que medimos</div><div class="chips">${s.met.map(m=>`<span class="chip">${m}</span>`).join("")}</div></div>
+    <div><div class="lbl">Ideal para</div><div class="chips">${s.quem.map(m=>`<span class="chip">${m}</span>`).join("")}</div></div>
+    <div><div class="lbl">Com segurança</div><p class="safe">${s.safe}</p></div>
+  </div>
+</section>`);
+});
+
+// confiança
+slides.push(`
+<section class="slide" style="--ac:#3dc9b0">
+  <div class="top"><span class="tag"><i></i>Confiança</span></div>
+  <h2>Você no controle, em qualquer solução</h2>
+  <div class="grid2">
+    <div class="box"><h3>🧠 Responde só com o que você aprovou</h3><p>A IA usa as informações da sua empresa. Quando não sabe, diz que vai verificar e chama a equipe.</p></div>
+    <div class="box"><h3>🙋 Pessoas sempre disponíveis</h3><p>O assistente se identifica como virtual e passa para um humano quando o cliente pede ou há dúvida. Ações sensíveis passam por aprovação.</p></div>
+    <div class="box"><h3>🔒 LGPD e dados</h3><p>Coletamos só o necessário, definimos prazo de retenção e deixamos as responsabilidades de cada parte no contrato.</p></div>
+    <div class="box"><h3>📊 Resultado medido</h3><p>Medimos a situação antes de ligar a IA e mostramos a evolução todo mês, com conversas de exemplo e ajustes feitos.</p></div>
+  </div>
+</section>`);
+
+// por onde começar
+slides.push(`
+<section class="slide" style="--ac:#ff7a3d">
+  <div class="top"><span class="tag"><i></i>Por onde começar</span></div>
+  <h2>A solução de entrada costuma depender do seu setor</h2>
+  <table>
+    <thead><tr><th>Seu negócio</th><th>Começamos por</th><th>Depois, costuma fazer sentido</th></tr></thead>
+    <tbody>
+      <tr><td>Clínicas odontológicas e de estética</td><td>Agendamento e Confirmação</td><td>SDR de WhatsApp, Reativação, Pós-venda e NPS</td></tr>
+      <tr><td>Imobiliárias e corretores</td><td>SDR de WhatsApp</td><td>Follow-up de Leads, Fábrica de Conteúdo</td></tr>
+      <tr><td>Escolas e cursos</td><td>Atendente com Base de Conhecimento</td><td>Régua de Cobrança, Follow-up de Leads</td></tr>
+      <tr><td>Academias e estúdios</td><td>Reativação de Base Inativa</td><td>Follow-up de Leads, Régua de Cobrança</td></tr>
+      <tr><td>Contabilidade</td><td>Extração de Dados de Documentos</td><td>Conciliação de Despesas, Atendente com Base</td></tr>
+      <tr><td>Advocacia</td><td>Triagem e Roteamento</td><td>Pré-análise de Contratos, Assistente Interno</td></tr>
+      <tr><td>E-commerce e lojas</td><td>Atendente com Base de Conhecimento</td><td>Respostas a Comentários e Direct, Pós-venda</td></tr>
+      <tr><td>Serviços locais</td><td>Orçamentos e Propostas</td><td>Follow-up de Leads, SDR de WhatsApp</td></tr>
+    </tbody>
+  </table>
+</section>`);
+
+// fechamento
+slides.push(`
+<section class="slide cover" style="--ac:#ff7a3d">
+  <div class="kicker">Próximo passo</div>
+  <h1>Vamos medir quanto <span class="acc">a demora custa hoje?</span></h1>
+  <p class="lead">Uma conversa de 30 minutos para entender a sua operação e indicar qual solução faz sentido primeiro. Se não fizer, dizemos com honestidade.</p>
+  <div class="stats">
+    <div class="stat"><b>30 min</b><span>diagnóstico</span></div>
+    <div class="stat"><b>3 dias</b><span>para a proposta</span></div>
+    <div class="stat"><b>14 dias</b><span>de piloto</span></div>
+  </div>
+  <a class="contact" href="mailto:gavirate@gmail.com?subject=Diagn%C3%B3stico%20Matrix"><span>Matrix</span>gavirate@gmail.com</a>
+</section>`);
+
+/* ===== Motor ===== */
+const stage = document.getElementById("stage");
+stage.innerHTML = slides.join("") +
+  '<div id="brandline">Matrix · Soluções de IA</div><div id="count"></div>';
+const els = [...stage.querySelectorAll(".slide")];
+const bar = document.getElementById("bar");
+const count = document.getElementById("count");
+let cur = 0;
+
+function show(i){
+  cur = Math.max(0, Math.min(els.length-1, i));
+  els.forEach((e,k)=>e.classList.toggle("active", k===cur));
+  bar.style.width = ((cur+1)/els.length*100)+"%";
+  count.textContent = String(cur+1).padStart(2,"0")+" / "+String(els.length).padStart(2,"0");
+  try{ history.replaceState(null,"","#"+(cur+1)); }catch(e){}
+}
+function fit(){
+  const s = Math.min(innerWidth/1280, innerHeight/720);
+  stage.style.transform = `scale(${s})`;
+  stage.style.left = ((innerWidth-1280*s)/2)+"px";
+  stage.style.top  = ((innerHeight-720*s)/2)+"px";
+}
+addEventListener("resize", fit);
+addEventListener("keydown", e=>{
+  if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==="Home") show(0);
+  else if(e.key==="End") show(els.length-1);
+  else if(e.key==="f"||e.key==="F"){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+});
+document.getElementById("next").onclick = ()=>show(cur+1);
+document.getElementById("prev").onclick = ()=>show(cur-1);
+stage.addEventListener("click", e=>{
+  const g = e.target.closest("[data-go]");
+  if(g){ show(+g.dataset.go); }
+});
+let tx=null;
+addEventListener("touchstart", e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener("touchend", e=>{
+  if(tx===null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx)>50) show(cur + (dx<0?1:-1));
+  tx=null;
+});
+fit();
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
